@@ -1,0 +1,278 @@
+HTML
+View
+AI视频换脸工具 - 免费使用 * { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: 'Inter', sans-serif; background: #000000; color: #ffffff; line-height: 1.6; } .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; } /* Header */ .header { background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0, 224, 255, 0.1); position: sticky; top: 0; z-index: 100; } .nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; } .logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 700; color: #00E0FF; } .upload-section { padding: 4rem 0; text-align: center; } .upload-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, #00E0FF, #0099CC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; } .upload-subtitle { font-size: 1.2rem; color: #888; margin-bottom: 3rem; } .upload-area { border: 2px dashed rgba(0, 224, 255, 0.3); border-radius: 20px; padding: 3rem; background: rgba(0, 224, 255, 0.05); backdrop-filter: blur(20px); margin-bottom: 2rem; transition: all 0.3s ease; cursor: pointer; } .upload-area:hover, .upload-area.dragover { border-color: #00E0FF; background: rgba(0, 224, 255, 0.1); } .upload-icon { font-size: 4rem; color: #00E0FF; margin-bottom: 1rem; } .upload-text { font-size: 1.5rem; margin-bottom: 1rem; } .upload-hint { color: #888; font-size: 1rem; } .file-input { display: none; } .file-list { margin-top: 2rem; display: none; } .file-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(0, 224, 255, 0.1); border-radius: 10px; margin-bottom: 1rem; } .file-info { display: flex; align-items: center; gap: 1rem; } .file-icon { width: 2rem; height: 2rem; background: #00E0FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000; font-weight: bold; } .btn { padding: 1rem 2rem; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; text-align: center; } .btn-primary { background: linear-gradient(135deg, #00E0FF, #0099CC); color: #000; } .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 224, 255, 0.3); } .btn-secondary { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); } .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); } .processing-section { display: none; text-align: center; padding: 3rem 0; } .spinner { width: 4rem; height: 4rem; border: 4px solid rgba(0, 224, 255, 0.1); border-left: 4px solid #00E0FF; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 2rem; } @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } .result-section { display: none; text-align: center; padding: 3rem 0; } .result-video { max-width: 100%; border-radius: 10px; margin: 2rem 0; } .features { padding: 4rem 0; background: rgba(0, 224, 255, 0.02); } .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; } .feature-card { background: rgba(255, 255, 255, 0.05); padding: 2rem; border-radius: 20px; text-align: center; border: 1px solid rgba(0, 224, 255, 0.1); } .feature-icon { font-size: 3rem; color: #00E0FF; margin-bottom: 1rem; } .feature-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; } .footer { padding: 2rem 0; text-align: center; border-top: 1px solid rgba(0, 224, 255, 0.1); color: #888; } @media (max-width: 768px) { .upload-title { font-size: 2rem; } .upload-area { padding: 2rem; } .nav { padding: 0.5rem 0; } .logo { font-size: 1.2rem; } } </style>
+AI换脸工具
+完全免费使用
+<!-- Main Upload Section -->
+<section class="upload-section">
+    <div class="container">
+        <h1 class="upload-title">AI视频换脸工具</h1>
+        <p class="upload-subtitle">上传您的视频和照片，AI将为您生成换脸视频</p>
+        
+        <!-- Video Upload Area -->
+        <div class="upload-area" onclick="document.getElementById('videoInput').click()">
+            <div class="upload-icon">
+                <i data-lucide="video"></i>
+            </div>
+            <h3 class="upload-text">上传视频</h3>
+            <p class="upload-hint">点击选择或拖拽视频文件 (支持 MP4, AVI, MOV)</p>
+            <input type="file" id="videoInput" class="file-input" accept="video/*">
+        </div>
+
+        <div class="file-list" id="videoFileList">
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-icon">V</div>
+                    <div>
+                        <div id="videoFileName"></div>
+                        <div style="color: #888; font-size: 0.9rem;" id="videoFileSize"></div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="removeVideo()">移除</button>
+            </div>
+        </div>
+
+        <!-- Image Upload Area -->
+        <div class="upload-area" onclick="document.getElementById('imageInput').click()" style="margin-top: 2rem;">
+            <div class="upload-icon">
+                <i data-lucide="user"></i>
+            </div>
+            <h3 class="upload-text">上传面部照片</h3>
+            <p class="upload-hint">上传要替换的面部照片 (支持 JPG, PNG)</p>
+            <input type="file" id="imageInput" class="file-input" accept="image/*">
+        </div>
+
+        <div class="file-list" id="imageFileList">
+            <div class="file-item">
+                <div class="file-info">
+                    <div class="file-icon">I</div>
+                    <div>
+                        <div id="imageFileName"></div>
+                        <div style="color: #888; font-size: 0.9rem;" id="imageFileSize"></div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="removeImage()">移除</button>
+            </div>
+        </div>
+
+        <!-- Process Button -->
+        <div id="processButton" style="display: none; margin-top: 2rem;">
+            <button class="btn btn-primary" onclick="startProcessing()" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                开始换脸处理
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Processing Section -->
+<section class="processing-section" id="processingSection">
+    <div class="container">
+        <div class="spinner"></div>
+        <h2>AI正在处理您的视频...</h2>
+        <p style="color: #888; margin-top: 1rem;">请耐心等待，这通常需要几分钟时间</p>
+    </div>
+</section>
+
+<!-- Result Section -->
+<section class="result-section" id="resultSection">
+    <div class="container">
+        <h2 style="color: #00E0FF; margin-bottom: 2rem;">换脸完成！</h2>
+        <video class="result-video" id="resultVideo" controls></video>
+        <div style="margin-top: 2rem;">
+            <a href="#" class="btn btn-primary" onclick="downloadResult()">下载结果</a>
+            <button class="btn btn-secondary" onclick="newProject()" style="margin-left: 1rem;">新的项目</button>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 2rem;">为什么选择我们？</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+                <h3 class="feature-title">快速处理</h3>
+                <p>先进的AI算法，短时间内完成高质量换脸</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="shield"></i>
+                </div>
+                <h3 class="feature-title">隐私保护</h3>
+                <p>所有文件安全处理，不保存您的个人数据</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="star"></i>
+                </div>
+                <h3 class="feature-title">高质量输出</h3>
+                <p>保持原视频质量，自然逼真的换脸效果</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 AI换脸工具. 完全免费使用.</p>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    let selectedVideo = null;
+    let selectedImage = null;
+
+    // File handling
+    document.getElementById('videoInput').addEventListener('change', handleVideoSelect);
+    document.getElementById('imageInput').addEventListener('change', handleImageSelect);
+
+    // Drag and drop support
+    document.addEventListener('DOMContentLoaded', function() {
+        const uploadAreas = document.querySelectorAll('.upload-area');
+        
+        uploadAreas.forEach(area => {
+            area.addEventListener('dragover', handleDragOver);
+            area.addEventListener('dragleave', handleDragLeave);
+            area.addEventListener('drop', handleDrop);
+        });
+    });
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        e.currentTarget.classList.add('dragover');
+    }
+
+    function handleDragLeave(e) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('dragover');
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        e.currentTarget.classList.remove('dragover');
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            const file = files[0];
+            if (file.type.startsWith('video/')) {
+                selectedVideo = file;
+                displayVideoFile();
+            } else if (file.type.startsWith('image/')) {
+                selectedImage = file;
+                displayImageFile();
+            }
+        }
+    }
+
+    function handleVideoSelect(e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('video/')) {
+            selectedVideo = file;
+            displayVideoFile();
+        }
+    }
+
+    function handleImageSelect(e) {
+        const file = e.target.files[0];
+        if (file && file.type.startsWith('image/')) {
+            selectedImage = file;
+            displayImageFile();
+        }
+    }
+
+    function displayVideoFile() {
+        const fileList = document.getElementById('videoFileList');
+        const fileName = document.getElementById('videoFileName');
+        const fileSize = document.getElementById('videoFileSize');
+        
+        fileName.textContent = selectedVideo.name;
+        fileSize.textContent = formatFileSize(selectedVideo.size);
+        fileList.style.display = 'block';
+        updateProcessButton();
+    }
+
+    function displayImageFile() {
+        const fileList = document.getElementById('imageFileList');
+        const fileName = document.getElementById('imageFileName');
+        const fileSize = document.getElementById('imageFileSize');
+        
+        fileName.textContent = selectedImage.name;
+        fileSize.textContent = formatFileSize(selectedImage.size);
+        fileList.style.display = 'block';
+        updateProcessButton();
+    }
+
+    function removeVideo() {
+        selectedVideo = null;
+        document.getElementById('videoFileList').style.display = 'none';
+        document.getElementById('videoInput').value = '';
+        updateProcessButton();
+    }
+
+    function removeImage() {
+        selectedImage = null;
+        document.getElementById('imageFileList').style.display = 'none';
+        document.getElementById('imageInput').value = '';
+        updateProcessButton();
+    }
+
+    function updateProcessButton() {
+        const processButton = document.getElementById('processButton');
+        if (selectedVideo && selectedImage) {
+            processButton.style.display = 'block';
+        } else {
+            processButton.style.display = 'none';
+        }
+    }
+
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    function startProcessing() {
+        document.querySelector('.upload-section').style.display = 'none';
+        document.getElementById('processingSection').style.display = 'block';
+        
+        // Simulate processing time
+        setTimeout(() => {
+            document.getElementById('processingSection').style.display = 'none';
+            document.getElementById('resultSection').style.display = 'block';
+            
+            // Show the processed video (in real app, this would be the actual result)
+            document.getElementById('resultVideo').src = URL.createObjectURL(selectedVideo);
+        }, 5000); // 5 seconds for demo
+    }
+
+    function downloadResult() {
+        // In a real app, this would download the processed video
+        alert('下载功能将在完整版本中实现！');
+    }
+
+    function newProject() {
+        // Reset everything and show upload section again
+        selectedVideo = null;
+        selectedImage = null;
+        
+        document.getElementById('videoFileList').style.display = 'none';
+        document.getElementById('imageFileList').style.display = 'none';
+        document.getElementById('processButton').style.display = 'none';
+        document.getElementById('processingSection').style.display = 'none';
+        document.getElementById('resultSection').style.display = 'none';
+        
+        document.querySelector('.upload-section').style.display = 'block';
+        
+        document.getElementById('videoInput').value = '';
+        document.getElementById('imageInput').value = '';
+    }
+</script>
